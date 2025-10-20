@@ -19,19 +19,50 @@ repositories {
     mavenCentral()
 }
 
+configurations {
+    mybatisGenerator
+}
+
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-security'
     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
     implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
-    testImplementation 'org.springframework.security:spring-security-test'
+    implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.5'
+
+    // === MyBatis Generator dependencies ===
+    mybatisGenerator 'org.mybatis.generator:mybatis-generator-core:1.4.2'
+//    mybatisGenerator 'com.ibm.db2:jcc:11.5.9.0' // DB2 driver
+    // Nếu bạn dùng MySQL thì thay bằng:
+     mybatisGenerator 'mysql:mysql-connector-java:8.0.33'
+
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
     providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter-test:3.0.5'
     runtimeOnly 'com.mysql:mysql-connector-j'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+// === Task chạy MyBatis Generator ===
+task mybatisGenerate {
+    group = 'build'
+    description = 'Run MyBatis Generator based on generatorMyBatis.xml'
+    doLast {
+        ant.taskdef(
+                name: 'mbgenerator',
+                classname: 'org.mybatis.generator.ant.GeneratorAntTask',
+                classpath: configurations.mybatisGenerator.asPath
+        )
+        ant.mbgenerator(
+                overwrite: true,
+                verbose: true,
+                configfile: 'src/main/resources/generatorMyBatis.xml'
+        )
+    }
 }
