@@ -3,6 +3,7 @@ package com.gfg.springlearnmybatis.mapper;
 import com.gfg.springlearnmybatis.model.User;
 import com.gfg.springlearnmybatis.model.UserExample;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -64,4 +65,6 @@ public interface UserMapper {
      * @mbg.generated Tue Oct 21 01:41:20 ICT 2025
      */
     int updateByExample(@Param("row") User row, @Param("example") UserExample example);
+
+    List<Map<String, Object>> getAllUser(Map<String, Object> param);
 }

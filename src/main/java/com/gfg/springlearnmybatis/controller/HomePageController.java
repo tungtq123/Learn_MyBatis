@@ -9,7 +9,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 
 @Controller
@@ -21,12 +23,15 @@ public class HomePageController {
     public ModelAndView index(){
         ModelAndView modelAndView = new ModelAndView("index");
 
-        UserExample example = new UserExample();
-        example.createCriteria().andIdEqualTo((long)1).andUserNameEqualTo("Nguyen Van A");
+        Map<String, Object> param = new HashMap<>();
+        param.put("userName", "Nguyen Van A");
+        param.put("id", 2);
 
-        List<User> users = userMapper.selectByExample(example);
+        List<Map<String,Object>> listUser = userMapper.getAllUser(param);
 
-        users.forEach(user -> System.out.println(user.getFullName()));
+        for(Map<String, Object> value : listUser) {
+            System.out.println("Check: " + value.get("full_name"));
+        }
 
         return modelAndView;
     }
