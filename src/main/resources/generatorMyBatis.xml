@@ -16,12 +16,6 @@
             <property name="forceBigDecimals" value="false" />
         </javaTypeResolver>
 
-<!--        <javaModelGenerator targetPackage="com.gfg.springlearnmybatis.model" targetProject="SpringLearnMyBatis" />-->
-
-<!--        <sqlMapGenerator targetPackage="com.gfg.springlearnmybatis.mapper.sql"  targetProject="SpringLearnMyBatis/src/main/resources"/>-->
-
-<!--        <javaClientGenerator type="XMLMAPPER" targetPackage="com.gfg.springlearnmybatis.mapper"  targetProject="SpringLearnMyBatis"/>-->
-
         <javaModelGenerator targetPackage="com.gfg.springlearnmybatis.model"
                             targetProject="src/main/java" />
 
